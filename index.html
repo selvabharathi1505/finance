@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Finance Tracker</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background: #f4f6f9;
+    }
+    .header {
+      background: linear-gradient(90deg, #1f3c88, #2b6cb0);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .btn-main {
+      background: linear-gradient(90deg, #1f3c88, #2b6cb0);
+      color: white;
+    }
+    .tips {
+      background: linear-gradient(90deg, #1f3c88, #2b6cb0);
+      color: white;
+    }
+    .how-to-use {
+      background: linear-gradient(90deg, #1f3c88, #2b6cb0);
+      color: white;
+    }
+    .chartContainer {
+      max-width: 400px;
+      height: 300px;
+      margin: 0 auto 30px auto;
+    }
+    #chartsSection {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container mt-4 mb-5">
+
+  <!-- HEADER -->
+  <div class="header text-center mb-4">
+    <h3>Personal Finance Tracker</h3>
+    <p class="mb-0">Track your monthly expenses with ease</p>
+  </div>
+
+  <!-- INPUT FORM -->
+  <div class="card p-4">
+    <h5>Enter Your Financial Details</h5>
+
+    <!-- INCOME -->
+    <h6 class="mt-3"><i class="bi bi-cash"></i> Income</h6>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Salary / Wages (₹)</label>
+        <input id="salary" class="form-control" placeholder="Enter salary">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Other Income (₹)</label>
+        <input id="otherIncome" class="form-control" placeholder="Enter other income">
+      </div>
+    </div>
+
+    <!-- EXPENSES -->
+    <h6 class="mt-3"><i class="bi bi-cart"></i> Expenses</h6>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Housing (Rent / EMI)</label>
+        <input id="housing" class="form-control" placeholder="Housing expense">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Utilities (Electricity, Water)</label>
+        <input id="utilities" class="form-control" placeholder="Utilities expense">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Food & Groceries</label>
+        <input id="food" class="form-control" placeholder="Food expense">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Transportation</label>
+        <input id="transport" class="form-control" placeholder="Transport expense">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Entertainment</label>
+        <input id="entertainment" class="form-control" placeholder="Entertainment expense">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Other Expenses</label>
+        <input id="other" class="form-control" placeholder="Other expenses">
+      </div>
+    </div>
+
+    <button class="btn btn-main w-100 mt-3" onclick="calculateBudget()">
+      <i class="bi bi-calculator"></i> Calculate My Budget
+    </button>
+  </div>
+
+  <!-- BUDGETING TIPS -->
+  <div class="card p-3 mt-4 tips">
+    <h5><i class="bi bi-bookmark-check"></i> Budgeting Tips</h5>
+    <ul class="mb-0">
+      <li>Follow the 50 / 30 / 20 rule</li>
+      <li>Track expenses regularly</li>
+      <li>Build an emergency fund (3–6 months)</li>
+      <li>Automate savings</li>
+      <li>Review your budget monthly</li>
+    </ul>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="card p-4 mt-4 how-to-use">
+    <h5><i class="bi bi-info-circle"></i> How to Use This Tool</h5>
+    <ol class="mb-0">
+      <li>Enter your monthly income.</li>
+      <li>Fill in all expense categories.</li>
+      <li>Click “Calculate My Budget”.</li>
+      <li>Review income, expenses, and savings.</li>
+      <li>Check charts and personalized advice.</li>
+    </ol>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="card p-4 mt-4">
+    <h5>Your Financial Analysis</h5>
+
+    <div class="row text-center">
+      <div class="col-md-4">
+        <div class="alert alert-success">
+          Total Income<br>₹ <span id="totalIncome">0</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="alert alert-danger">
+          Total Expenses<br>₹ <span id="totalExpenses">0</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="alert alert-info">
+          Monthly Savings<br>₹ <span id="savings">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="chartsSection">
+      <div class="chartContainer">
+        <canvas id="expensePieChart"></canvas>
+      </div>
+      <div class="chartContainer">
+        <canvas id="summaryBarChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONALIZED ADVICE -->
+  <div class="card p-4 mt-4">
+    <h5><i class="bi bi-lightbulb"></i> Personalized Financial Advice</h5>
+    <div id="personalizedAdvice"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
